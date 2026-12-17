@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route-Thala | Your Travel Assistant</title>
+<meta name="description" content="Route-Thala is a travel assistant chatbot. Plan trips, find routes, check budgets and get packing lists in one conversation.">
+<style>
+:root{
+  --navy:#0b2a5b;
+  --blue:#1565d8;
+  --blue-dark:#0d4aa8;
+  --sky:#e8f1fd;
+  --sky-2:#d3e5fb;
+  --ink:#10233f;
+  --muted:#5b6b82;
+  --line:#dbe6f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;color:var(--navy)}
+.brand svg{width:32px;height:32px}
+.brand span b{color:var(--blue)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 24px;border-radius:10px;background:var(--blue);color:#fff;transition:.2s}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.ghost:hover{background:var(--sky)}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--sky) 0%,#fff 100%);padding:72px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--sky-2);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.12;color:var(--navy);margin-bottom:18px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:36px}
+.stats div b{display:block;font-size:1.6rem;color:var(--navy)}
+.stats div span{font-size:.85rem;color:var(--muted)}
+
+/* Chat card */
+.chat{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(13,74,168,.16);display:flex;flex-direction:column;height:560px;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.avatar svg{width:22px;height:22px}
+.chat-head h3{font-size:1rem;line-height:1.2}
+.chat-head small{opacity:.85;font-size:.78rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5df0a1;margin-right:5px}
+.msgs{flex:1;overflow-y:auto;padding:18px;background:#f7faff;display:flex;flex-direction:column;gap:12px}
+.m{max-width:84%;padding:11px 15px;border-radius:16px;font-size:.94rem;white-space:pre-line;animation:in .25s ease}
+.m.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.user{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m b{color:var(--navy)}
+.m.user b{color:#fff}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.35;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:1;transform:translateY(-3px)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);background:#fff}
+.chip{font:inherit;font-size:.8rem;color:var(--blue-dark);background:var(--sky);border:1px solid var(--sky-2);padding:6px 12px;border-radius:99px;cursor:pointer}
+.chip:hover{background:var(--sky-2)}
+.composer{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;font:inherit;padding:12px 16px;border:1.5px solid var(--line);border-radius:10px;outline:none}
+.composer input:focus{border-color:var(--blue)}
+.composer button{padding:0 20px}
+
+/* Sections */
+section{padding:76px 0}
+.title{text-align:center;max-width:620px;margin:0 auto 44px}
+.title h2{font-size:2rem;color:var(--navy);margin-bottom:10px}
+.title p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff;transition:.2s}
+.card:hover{border-color:var(--blue);box-shadow:0 14px 34px rgba(21,101,216,.12);transform:translateY(-3px)}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--sky);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{color:var(--navy);margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.alt{background:var(--sky)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:28px;border:1px solid var(--sky-2)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:14px}
+.step h3{color:var(--navy);margin-bottom:6px}
+.step p{color:var(--muted);font-size:.94rem}
+.dest{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.d{border-radius:16px;padding:22px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:.2s}
+.d:hover{transform:translateY(-3px)}
+.d b{font-size:1.1rem}.d span{font-size:.82rem;opacity:.9}
+.d:nth-child(1){background:linear-gradient(135deg,#0b2a5b,#1565d8)}
+.d:nth-child(2){background:linear-gradient(135deg,#0d4aa8,#4aa3f0)}
+.d:nth-child(3){background:linear-gradient(135deg,#123c82,#2e86de)}
+.d:nth-child(4){background:linear-gradient(135deg,#0a3a7a,#5fb4f5)}
+.band{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;text-align:center;border-radius:22px;padding:54px 24px}
+.band h2{font-size:1.9rem;margin-bottom:10px}
+.band p{opacity:.9;margin-bottom:24px}
+.band .btn{background:#fff;color:var(--blue-dark)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){
+  .hero .grid{grid-template-columns:1fr}
+  .cards,.steps{grid-template-columns:1fr}
+  .dest{grid-template-columns:repeat(2,1fr)}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Route-Thala home">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#1565d8"/><path d="M9 22c0-6 14-4 14-11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="22" r="2.6" fill="#fff"/><circle cx="23" cy="11" r="2.6" fill="#fff"/></svg>
+      <span>Route<b>-Thala</b></span>
+    </a>
+    <nav><ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+    </ul></nav>
+    <a class="btn" href="#chat">Start chatting</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">AI Travel Assistant</span>
+      <h1>Plan the whole trip in <em>one conversation</em></h1>
+      <p class="lead">Route-Thala helps you pick destinations, map routes, set budgets and pack smart. Ask in plain language and get a clear plan back.</p>
+      <div class="cta">
+        <a class="btn" href="#chat">Ask Route-Thala</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="stats">
+        <div><b>24/7</b><span>Always available</span></div>
+        <div><b>5 sec</b><span>Typical reply</span></div>
+        <div><b>Free</b><span>To try</span></div>
+      </div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="chat-head">
+        <div class="avatar"><svg viewBox="0 0 32 32" fill="none"><path d="M9 22c0-6 14-4 14-11" stroke="#1565d8" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="22" r="3" fill="#1565d8"/><circle cx="23" cy="11" r="3" fill="#1565d8"/></svg></div>
+        <div><h3>Route-Thala</h3><small><span class="dot"></span>Online, ready to plan</small></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips" id="chips">
+        <button class="chip">Plan a 5 day trip to Goa</button>
+        <button class="chip">Best time to visit Kerala</button>
+        <button class="chip">Budget for Singapore</button>
+        <button class="chip">Packing list</button>
+      </div>
+      <form class="composer" id="form">
+        <input id="input" type="text" placeholder="Ask about a place, route or budget" autocomplete="off" aria-label="Message">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="title"><h2>Everything a trip needs</h2><p>One assistant for the questions you would otherwise search across ten tabs.</p></div>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div><h3>Route planning</h3><p>Get day by day itineraries and sensible travel order between stops.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Budget estimates</h3><p>See a rough cost split for stay, food, transport and activities before you book.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Best time to go</h3><p>Know the season, weather and crowd level for your dates and destination.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></div><h3>Packing lists</h3><p>A checklist matched to the climate and the length of your stay.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Local tips</h3><p>Food, transport and etiquette notes so you travel like a regular.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Plain language</h3><p>Ask the way you would ask a friend. No forms, filters or menus.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="title"><h2>How it works</h2><p>Three steps from idea to itinerary.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Tell us where</h3><p>Name a place, a mood or a budget. Even "somewhere warm in March" works.</p></div>
+      <div class="step"><h3>Get a plan</h3><p>Route-Thala replies with an itinerary, costs and the best season.</p></div>
+      <div class="step"><h3>Refine it</h3><p>Change days, swap stops or ask for tips until the plan fits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="title"><h2>Popular destinations</h2><p>Select one to ask Route-Thala about it.</p></div>
+    <div class="dest">
+      <div class="d" data-q="Plan a 5 day trip to Goa"><b>Goa</b><span>Beaches and food</span></div>
+      <div class="d" data-q="Best time to visit Kerala"><b>Kerala</b><span>Backwaters and hills</span></div>
+      <div class="d" data-q="Budget for Singapore"><b>Singapore</b><span>City and culture</span></div>
+      <div class="d" data-q="Plan a 4 day trip to Jaipur"><b>Jaipur</b><span>Forts and markets</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="band">
+    <h2>Where to next?</h2>
+    <p>Start a conversation and have a plan in under a minute.</p>
+    <a class="btn" href="#chat">Start planning</a>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Route-Thala. Your travel assistant.</span><span>Suggestions are estimates. Confirm prices and entry rules before you travel.</span></div></footer>
+
+<script>
+const places = {
+  goa:{name:"Goa",best:"November to February (dry and cool). Avoid June to September monsoon.",
+    days:["Day 1: Arrive, Candolim and Calangute beaches, sunset at Fort Aguada","Day 2: Old Goa churches, Panjim Latin Quarter walk, Mandovi river dinner","Day 3: South Goa, Palolem and Colva beaches","Day 4: Dudhsagar Falls day trip or water sports","Day 5: Anjuna flea market, cafes, departure"],
+    daily:"Rs. 3,500 to 6,000 per person per day (mid range)",tip:"Rent a scooter for short hops and book beach shacks early in peak season."},
+  kerala:{name:"Kerala",best:"October to March for pleasant weather. Munnar is lovely after the monsoon.",
+    days:["Day 1: Kochi, Fort Kochi, Chinese nets, Kathakali show","Day 2: Munnar tea estates and viewpoints","Day 3: Thekkady, Periyar boat ride and spice walk","Day 4: Alleppey houseboat on the backwaters","Day 5: Varkala cliff and beach, departure"],
+    daily:"Rs. 3,000 to 5,500 per person per day (mid range)",tip:"Book houseboats in advance and choose a one night stay for best value."},
+  singapore:{name:"Singapore",best:"February to April has lower rainfall. It is warm and humid all year.",
+    days:["Day 1: Marina Bay, Gardens by the Bay light show","Day 2: Sentosa and Universal Studios","Day 3: Chinatown, Little India, hawker centres","Day 4: Singapore Zoo and Night Safari"],
+    daily:"SGD 150 to 250 per person per day (mid range)",tip:"The MRT is fast and simple. Eat at hawker centres to keep food costs low."},
+  jaipur:{name:"Jaipur",best:"October to March. Summers are very hot.",
+    days:["Day 1: City Palace, Jantar Mantar, Hawa Mahal","Day 2: Amber Fort and Panna Meena ka Kund","Day 3: Nahargarh sunset, Johari Bazaar shopping","Day 4: Chokhi Dhani dinner, departure"],
+    daily:"Rs. 3,000 to 5,000 per person per day (mid range)",tip:"Start fort visits early to avoid heat and crowds."},
+  manali:{name:"Manali",best:"March to June for pleasant weather, December to February for snow.",
+    days:["Day 1: Arrive, Mall Road, Hadimba Temple","Day 2: Solang Valley activities","Day 3: Rohtang or Atal Tunnel to Sissu (permit needed for Rohtang)","Day 4: Old Manali cafes, departure"],
+    daily:"Rs. 2,800 to 5,000 per person per day (mid range)",tip:"Book the Rohtang permit online ahead of time."},
+  dubai:{name:"Dubai",best:"November to March, when days are mild.",
+    days:["Day 1: Burj Khalifa, Dubai Mall, fountain show","Day 2: Old Dubai, souks, abra ride","Day 3: Desert safari","Day 4: Palm Jumeirah and beach, departure"],
+    daily:"AED 500 to 900 per person per day (mid range)",tip:"Use the metro and book desert safari with a licensed operator."}
+};
+
+const msgs = document.getElementById("msgs");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+
+function add(text, who){
+  const d = document.createElement("div");
+  d.className = "m " + who;
+  d.innerHTML = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+function find(q){
+  q = q.toLowerCase();
+  for (const k in places) if (q.includes(k)) return places[k];
+  return null;
+}
+function reply(q){
+  const l = q.toLowerCase(), p = find(l);
+  if (/^(hi|hello|hey|namaste|vanakkam)\b/.test(l))
+    return "Hello, I am Route-Thala. Tell me a destination and I will help with an itinerary, budget, best season or packing list.";
+  if (/pack|luggage|carry/.test(l)) {
+    const cold = /manali|snow|cold|winter|hill/.test(l);
+    return "<b>Packing checklist</b>\n1. Passport or government ID, tickets, hotel bookings\n2. Phone, charger, power bank, universal adapter\n3. " +
+      (cold ? "Thermals, jacket, gloves, woollen cap, waterproof shoes" : "Light cotton clothes, sunscreen, sunglasses, hat, comfortable sandals") +
+      "\n4. Basic medicines, sanitiser, reusable water bottle\n5. Some cash and a travel card";
+  }
+  if (p && /budget|cost|price|expense|how much/.test(l))
+    return "<b>" + p.name + " budget</b>\nEstimate: " + p.daily + ".\nRough split: stay 40%, food 25%, local transport 15%, activities 20%.\nFlights or train fares are extra.";
+  if (p && /best time|when|season|weather/.test(l))
+    return "<b>Best time for " + p.name + "</b>\n" + p.best;
+  if (p && /tip|advice|local/.test(l))
+    return "<b>" + p.name + " tip</b>\n" + p.tip;
+  if (p)
+    return "<b>" + p.name + " itinerary</b>\n" + p.days.join("\n") + "\n\nBest time: " + p.best + "\nBudget: " + p.daily + "\nTip: " + p.tip;
+  if (/budget|cost/.test(l))
+    return "Tell me the destination and I will estimate a daily budget. For example: Budget for Goa.";
+  if (/best time|season|weather/.test(l))
+    return "Which place are you considering? I can cover Goa, Kerala, Singapore, Jaipur, Manali and Dubai.";
+  if (/thank/.test(l)) return "You are welcome. Happy travels.";
+  return "I can plan trips for Goa, Kerala, Singapore, Jaipur, Manali and Dubai. Try asking for an itinerary, budget, best season or packing list.";
+}
+function ask(q){
+  if (!q.trim()) return;
+  add(q.replace(/</g,"&lt;"), "user");
+  const t = add('<span class="typing" style="display:flex;gap:4px;padding:2px"><i></i><i></i><i></i></span>', "bot");
+  fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message:q, history})})
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      history.push({role:"user", text:q}, {role:"model", text:d.reply});
+      t.innerHTML = fmt(d.reply);
+    })
+    .catch(() => { t.innerHTML = reply(q); })
+    .finally(() => { msgs.scrollTop = msgs.scrollHeight; });
+}
+const history = [];
+function fmt(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\* /gm,"- ");
+}
+form.addEventListener("submit", e => { e.preventDefault(); ask(input.value); input.value = ""; });
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => ask(c.textContent)));
+document.querySelectorAll(".d").forEach(c => c.addEventListener("click", () => {
+  document.getElementById("chat").scrollIntoView({behavior:"smooth", block:"center"});
+  setTimeout(() => ask(c.dataset.q), 500);
+}));
+add("Hello, I am <b>Route-Thala</b>, your travel assistant. Where would you like to go?", "bot");
+</script>
+</body>
+</html>
